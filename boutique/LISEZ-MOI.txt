@@ -1,0 +1,101 @@
+ATHAR · أثر — Boutique en ligne + tableau de bord (athar-tn.com)
+================================================================
+
+CE QUE CONTIENT CE DOSSIER
+- La boutique (index.php) : accueil avec diaporama, quatre lignes (Les
+  Essentiels, Signature, Cérémonie, Accessoires), collection avec filtres et
+  tri, fiche produit, favoris, recherche, panier, commande avec paiement à la
+  livraison, réservation d’essayage, inscription « Soyez la première
+  informée », pages d’aide (livraison, retours, tailles, contact),
+  français / arabe.
+- La boutique est livrée VIDE : aucune pièce n’est installée. Tant qu’il n’y
+  a pas de pièce, la collection affiche « La première collection arrive
+  bientôt » avec l’inscription et la prise de rendez-vous.
+- Le tableau de bord (dossier admin/) : commandes et statuts, bon de livraison
+  à imprimer, produits et stock par taille, essayages, clientes, abonnées,
+  statistiques, exports Excel, réglages.
+
+CE QU’IL FAUT CHEZ L’HÉBERGEUR
+- PHP 8.1 ou plus récent (avec PDO MySQL)
+- Une base MySQL ou MariaDB (la plupart des offres cPanel/Plesk l’incluent)
+- Un certificat SSL (HTTPS), souvent gratuit (Let’s Encrypt)
+
+INSTALLATION (environ 10 minutes)
+1. Dans votre hébergement, créez une base MySQL et un utilisateur
+   (cPanel > « Bases de données MySQL »). Notez : nom de la base,
+   utilisateur, mot de passe.
+2. Envoyez TOUT le contenu de ce dossier dans le dossier racine du site
+   (souvent « public_html »), en gardant les sous-dossiers.
+3. Vérifiez que les dossiers « uploads/products » et « data » sont
+   accessibles en écriture (droits 755), ainsi que le dossier racine
+   pendant l’installation.
+4. Ouvrez https://athar-tn.com/install.php dans votre navigateur :
+   remplissez la base de données, votre e-mail, un mot de passe et le
+   numéro WhatsApp de la boutique, puis cliquez sur « Installer ».
+5. IMPORTANT : supprimez ensuite le fichier install.php de l’hébergement.
+6. Connectez-vous au tableau de bord : https://athar-tn.com/admin/
+
+À FAIRE DANS LE TABLEAU DE BORD AVANT D’OUVRIR
+- Réglages : numéro WhatsApp, lien Instagram, frais de livraison (8 DT par
+  défaut), seuil de livraison offerte (400 DT par défaut), e-mail qui reçoit
+  les nouvelles commandes.
+
+AJOUTER UNE PIÈCE (Produits & stock > « Ajouter une pièce »)
+- Nom en français et en arabe, ligne, prix, description, matières.
+- Couleurs proposées (cases à cocher) et stock par taille (36 à 44). Une
+  taille à 0 apparaît barrée sur le site ; une pièce sans stock est marquée
+  « Épuisé ».
+- Photos : format portrait (4:5 conseillé, par ex. 1600 × 2000 px), fond
+  clair. La 1re photo est celle de la carte ; la 2e apparaît au survol.
+- « Visible sur la boutique » : décochez pour préparer une pièce sans la
+  montrer. Une pièce reste marquée « Nouveau » pendant 30 jours.
+- Pour les Accessoires (pochettes, foulards…), mettez le stock dans une
+  seule taille, par ex. 38.
+
+RECEVOIR LES COMMANDES : 3 ENDROITS
+1. Le tableau de bord (https://athar-tn.com/admin/), depuis un ordinateur ou un
+   téléphone. Cliquez une fois sur « Activer l’alerte sonore » et laissez la
+   page ouverte : une commande qui arrive fait sonner et affiche un bandeau.
+2. Votre e-mail : Réglages > « E-mail des notifications de commandes », puis
+   « Enregistrer et m’envoyer un e-mail d’essai ». Regardez aussi dans les
+   indésirables. Sans e-mail reçu, demandez à l’hébergeur d’activer l’envoi.
+3. WhatsApp : la cliente peut vous écrire après sa commande. Le bouton ne
+   s’affiche que si votre vrai numéro est dans Réglages.
+
+COMMENT ÇA MARCHE AU QUOTIDIEN
+- Dans « Commandes », le bouton de droite fait passer à l’étape suivante en un
+  clic (Confirmer, Mettre en préparation, Marquer expédiée, Marquer livrée).
+  Un message WhatsApp tout prêt est alors proposé pour prévenir la cliente.
+- La cliente suit sa commande sur le site (« Suivre ma commande ») avec sa
+  référence et son téléphone : elle voit l’étape que vous avez choisie.
+- Une cliente commande → la commande arrive en « Nouvelle », le stock baisse
+  tout seul, et vous recevez un e-mail.
+- Vous l’appelez ou lui écrivez sur WhatsApp (bouton dans la commande, message
+  déjà rédigé), puis vous passez le statut en « Confirmée », « En
+  préparation », « Expédiée », « Livrée ».
+- « Imprimer le bon de livraison » donne une feuille A4 pour le livreur avec
+  le montant à encaisser.
+- Passer une commande en « Annulée » remet les pièces en stock.
+- Les demandes d’essayage arrivent dans « Essayages » : Confirmer, puis
+  « Venue » ou « Annuler ».
+- « Abonnées » : les e-mails et numéros laissés dans « Soyez la première
+  informée ». Bouton WhatsApp pour les numéros, export Excel pour vos
+  newsletters. À prévenir en premier quand la collection arrive.
+- Exports Excel : commandes, détail des ventes, clientes, stock, essayages,
+  abonnées.
+- Textes des pages d’aide (livraison, échanges et retours, guide des
+  tailles) : dans assets/js/shop.js, partie « PAGES ». Les frais de
+  livraison qui y figurent viennent automatiquement des Réglages. La
+  politique de retour par défaut (échange sous 7 jours, pièce non portée)
+  est à valider avec la maison.
+- Réglages > « Commandes en ligne ouvertes » : décochez pour fermer
+  temporairement les commandes (vacances, inventaire).
+- Réglages > « Accès au tableau de bord » : ajoutez un compte pour une
+  vendeuse du showroom.
+
+SÉCURITÉ
+- Mots de passe chiffrés, protection contre les envois automatiques et les
+  tentatives de connexion répétées, fichiers sensibles bloqués (.htaccess).
+- Si votre hébergeur utilise Nginx au lieu d’Apache, demandez-lui de bloquer
+  l’accès web aux dossiers « inc » et « data » et au fichier « config.php ».
+- Faites une sauvegarde de la base chaque semaine (cPanel > Sauvegardes).
