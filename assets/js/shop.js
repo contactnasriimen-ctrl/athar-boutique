@@ -160,7 +160,7 @@ function renderGrid() {
       <div class="ctas"><a class="btn dark" href="#newsForm">${L("Être prévenue", "أعلميني")}</a><a class="btn ghost" href="#rdv">${L("Prendre rendez-vous", "احجزي موعداً")}</a></div></div></div>`;
   else if (!r.length) { g.innerHTML = `<div class="none"><h3>${fSize ? L(`Rien en taille ${fSize} ici pour le moment`, `لا شيء بالمقاس ${fSize} هنا حالياً`) : L("Les premières pièces arrivent", "القطع الأولى في الطريق")}</h3><p>${L("Regardez le reste de la collection, ou prenez rendez-vous : l’atelier ajuste les pièces.", "شاهدي بقية المجموعة أو احجزي موعداً: الورشة تعدّل القطع.")}</p><button class="btn ghost" id="clr">${L("Voir toute la collection", "شاهدي كل المجموعة")}</button></div>`;
     $("#clr").onclick = () => { filter = "all"; fSize = ""; $("#fSize").value = ""; renderChips(); renderGrid(); }; }
-  else g.innerHTML = r.map(card).join("");
+  else g.innerHTML = r.map(card).join(""); g.classList.toggle("tri", r.length % 3 === 0 && r.length % 4 !== 0); // 3 par rangée quand 4 laisserait un trou
   bindCards(g);
 }
 function bindCards(root) {
@@ -192,7 +192,7 @@ function openProd(slug) {
 function drawProd() {
   const p = cur, cols = colsOf(p), out = total(p) <= 0, one = oneSize(p);
   $("#pLine").textContent = L(...(LINES[p.line] || ["", ""])); $("#pName").textContent = L(p.fr, p.ar); $("#pName2").textContent = L(p.ar, p.fr);
-  $("#pPrice").textContent = fmt(p.price); $("#pDesc").textContent = L(p.dfr, p.dar); $("#pMat").textContent = L(p.mfr, p.mar) || "—";
+  $("#pPrice").textContent = fmt(p.price); $("#pDesc").textContent = L(p.dfr, p.dar); $("#pMat").textContent = L(p.mfr, p.mar); $("#pMatBox").hidden = !L(p.mfr, p.mar);
   $("#pColBox").style.display = cols.length ? "" : "none";
   $("#pSw").innerHTML = cols.map((c, i) => `<button style="background:${COL[c][0]}" data-i="${i}" class="${i === cI ? "on" : ""}" aria-label="${esc(L(COL[c][1], COL[c][2]))}" aria-pressed="${i === cI}"></button>`).join("");
   $("#pColName").textContent = cols[cI] ? L(COL[cols[cI]][1], COL[cols[cI]][2]) : "";
@@ -206,7 +206,7 @@ function drawProd() {
   add.textContent = !B.open ? L("Commandes fermées", "الطلبات مغلقة") : out ? L("Épuisé", "نفد") : size ? L("Ajouter au panier", "أضيفي إلى السلة") : L("Choisir ma taille", "اختاري مقاسك");
   $("#pFav").classList.toggle("on", favs.includes(p.slug)); $("#pWa").href = wa(L(`Bonjour ATHAR, j’ai une question sur « ${p.fr} » : `, `مرحباً أثر، لدي سؤال عن « ${p.ar || p.fr} »: `));
   const rel = [...P.filter((x) => x.line === p.line), ...P.filter((x) => x.line !== p.line)].filter((x) => x !== p && total(x) > 0).slice(0, 3);
-  $("#pRel").innerHTML = rel.length ? `<h3>${L("À porter avec", "تناسبها أيضاً")}</h3><div class="r">${rel.map((x) => `<button data-s="${esc(x.slug)}">${x.img[0] ? `<img src="${esc(src(x.img[0]))}" alt="" loading="lazy">` : ""}<span>${esc(L(x.fr, x.ar))}<br><em>${fmt(x.price)}</em></span></button>`).join("")}</div>` : "";
+  $("#pRel").innerHTML = rel.length ? `<h3>${L("À voir aussi", "شاهدي أيضاً")}</h3><div class="r">${rel.map((x) => `<button data-s="${esc(x.slug)}">${x.img[0] ? `<img src="${esc(src(x.img[0]))}" alt="" loading="lazy">` : ""}<span>${esc(L(x.fr, x.ar))}<br><em>${fmt(x.price)}</em></span></button>`).join("")}</div>` : "";
   $$("#pRel button").forEach((b) => (b.onclick = () => openProd(b.dataset.s)));
 }
 function go(i) { if (!cur || !cur.img.length) return; gI = (i + cur.img.length) % cur.img.length; $$("#pGal img").forEach((im) => im.classList.toggle("on", +im.dataset.i === gI)); $$("#pTh button").forEach((d) => d.classList.toggle("on", +d.dataset.i === gI)); }

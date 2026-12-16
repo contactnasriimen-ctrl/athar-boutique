@@ -1,7 +1,7 @@
 /* APERÇU GitHub Pages : pas de serveur ici. Les commandes passées restent dans CE navigateur ;
    la page demo/ les rejoue dans le vrai tableau de bord pour montrer comment elles arrivent. */
 (() => {
-  const real = window.fetch, KEY = "athar-demo-queue", B = window.ATHAR;
+  const real = window.fetch, KEY = "athar-demo-queue-2", B = window.ATHAR;
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   const out = (o) => new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json" } });
   window.fetch = async function (u, o) {
