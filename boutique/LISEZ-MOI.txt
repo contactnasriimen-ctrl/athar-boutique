@@ -40,7 +40,7 @@ INSTALLATION (environ 10 minutes)
   défaut), seuil de livraison offerte (400 DT par défaut), e-mail qui reçoit
   les nouvelles commandes.
 
-VOS 6 PREMIERS MODÈLES SONT DÉJÀ DANS LE TABLEAU DE BORD
+VOS 9 PREMIERS MODÈLES SONT DÉJÀ DANS LE TABLEAU DE BORD
 - Photos, noms et descriptions sont prêts, mais les pièces sont masquées car le
   prix n'est pas encore fixé. Dans « Produits & stock » : mettez le prix, le
   stock par taille, cochez « En ligne », puis « Enregistrer ».

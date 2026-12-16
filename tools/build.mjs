@@ -1,6 +1,6 @@
 // Construit tout à partir de boutique/ :
 //   dist/            site d'aperçu pour GitHub Pages (page d'accueil rapide) + dist/demo/ (vrai tableau de bord, PHP dans le navigateur)
-//   ../ATHAR_boutique_hostinger_v2.zip   fichiers à envoyer chez l'hébergeur (six modèles masqués, sans prix ; aucune donnée d'exemple)
+//   ../ATHAR_boutique_hostinger_v2.zip   fichiers à envoyer chez l'hébergeur (modèles masqués, sans prix ; aucune donnée d'exemple)
 //   ../A-ENVOYER-FILEZILLA/athar         les mêmes fichiers, à glisser dans www/ chez OVH
 // node tools/build.mjs [url-publique]
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, readdirSync, statSync, existsSync } from 'node:fs';

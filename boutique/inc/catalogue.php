@@ -1,5 +1,5 @@
 <?php
-/* Les six premiers modèles ATHAR. Textes tirés des photos : la composition exacte reste à compléter dans le tableau de bord.
+/* Les premiers modèles ATHAR. Textes tirés des photos : la composition exacte reste à compléter dans le tableau de bord.
    [slug, ligne, nom FR, nom AR, couleur, description FR, description AR, vues] */
 const CATALOGUE = [
     ['robe-argent', 'cer', 'Robe Argent', 'فستان فضّي', 'argent',
@@ -20,6 +20,15 @@ const CATALOGUE = [
     ['veste-feston', 'sig', 'Veste Feston', 'سترة بسفيفة سوداء', 'blanc',
         'Veste courte cintrée en tissu blanc texturé, bordée d’un galon noir festonné à l’encolure, au buste, à la taille et aux poignets.',
         'سترة قصيرة مخصّرة من قماش أبيض محبّب، بسفيفة سوداء متموّجة على الياقة والصدر والخصر والمعصمين.', ['', '-detail', '-dos']],
+    ['robe-emeraude', 'cer', 'Robe Émeraude', 'فستان زمرّدي', 'emeraude',
+        'Robe fourreau midi à fines bretelles, rayée de sequins vert émeraude. Ourlet bordé de plumes.',
+        'فستان ضيّق متوسط الطول بحمّالات رفيعة وخطوط من الترتر الأخضر الزمرّدي. حاشية مزيّنة بالريش.', ['', '-detail']],
+    ['ensemble-sequins-or', 'cer', 'Ensemble Sequins Or', 'طقم ترتر ذهبي', 'or',
+        'Veste portefeuille à manches évasées, ceinture à nouer et pantalon large assorti, entièrement en sequins or et gris.',
+        'سترة ملفوفة بأكمام واسعة وحزام يُربط مع سروال واسع، كلّها بترتر ذهبي ورمادي.', ['', '-detail']],
+    ['ensemble-bleu-nuit', 'sig', 'Ensemble Bleu Nuit', 'طقم أزرق ليلي', 'bleu',
+        'Haut sans manches en brocart bleu à fleurs, col montant croisé, basque en pointes et longue ceinture à nouer. Pantalon noir très ample.',
+        'قطعة علوية بلا أكمام من البروكار الأزرق المزهّر، ياقة عالية متقاطعة وحاشية مدبّبة وحزام طويل يُربط. سروال أسود واسع جداً.', ['', '-detail']],
 ];
 
 /* Installation : modèles prêts mais masqués, sans prix ni stock, pour qu'aucune commande ne parte sur un prix non validé. */

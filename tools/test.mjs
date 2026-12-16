@@ -21,8 +21,8 @@ const txt = (p, s) => p.evaluate((s) => document.querySelector(s)?.innerText || 
 // 1. ordinateur
 const d = await mk(1440, 900); await d.goto(U, { waitUntil: 'networkidle2' }); await wait(1600); await d.screenshot({ path: join(OUT, 'd-couture.png') }); await wait(2600); await d.screenshot({ path: join(OUT, 'd-hero.png') }); await full(d, 'd-full.png');
 ok(await d.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'pas de débordement horizontal (1440)');
-ok((await d.$$('.card')).length === 6, '6 modèles affichés');
-await d.select('#fSize', '42'); ok((await d.$$('#grid .card')).length === 5, 'filtre taille 42'); await d.select('#fSize', '');
+ok((await d.$$('.card')).length === 9, '9 modèles affichés');
+await d.select('#fSize', '42'); ok((await d.$$('#grid .card')).length === 8, 'filtre taille 42'); await d.select('#fSize', '');
 await click(d, '[data-s="robe-safran"] [data-open]'); await wait(700); await d.screenshot({ path: join(OUT, 'd-fiche.png') });
 await click(d, '#pAdd'); ok(await d.evaluate(() => !document.querySelector('#cart').classList.contains('on')), 'taille obligatoire avant ajout');
 await click(d, '#prod [data-page=tailles]'); await wait(400); await d.type('#fit-b', '91'); await d.type('#fit-h', '99'); ok(/40/.test(await txt(d, '#fitR')), 'calcul de taille → 40'); await d.screenshot({ path: join(OUT, 'd-taille.png') });

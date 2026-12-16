@@ -12,7 +12,8 @@ q('INSERT INTO admins (email, name, pass_hash) VALUES (?,?,?)', ['demo@athar.tes
 
 require $root . '/inc/catalogue.php';
 // prix, stock par taille et ancienneté (jours) INVENTÉS pour l'essai
-$ex = ['robe-argent' => [340, [2, 3, 3, 1, 0], 3], 'robe-velours-bordeaux' => [290, [2, 4, 5, 0, 1], 5], 'robe-safran' => [320, [3, 5, 4, 4, 2], 8], 'abaya-mosaique' => [450, [1, 3, 2, 2, 2], 12], 'ensemble-safran' => [380, [2, 4, 3, 3, 1], 40], 'veste-feston' => [360, [2, 4, 5, 3, 1], 45]];
+$ex = ['robe-argent' => [340, [2, 3, 3, 1, 0], 3], 'robe-velours-bordeaux' => [290, [2, 4, 5, 0, 1], 5], 'robe-safran' => [320, [3, 5, 4, 4, 2], 8], 'abaya-mosaique' => [450, [1, 3, 2, 2, 2], 12], 'ensemble-safran' => [380, [2, 4, 3, 3, 1], 40], 'veste-feston' => [360, [2, 4, 5, 3, 1], 45],
+    'robe-emeraude' => [350, [2, 3, 4, 3, 2], 1], 'ensemble-sequins-or' => [490, [1, 3, 3, 2, 1], 1], 'ensemble-bleu-nuit' => [420, [2, 4, 4, 3, 2], 2]];
 foreach (CATALOGUE as $i => [$slug, $line, $fr, $ar, $col, $dfr, $dar, $vues]) { [$price, $st, $age] = $ex[$slug];
     q('INSERT INTO products (slug, line, name_fr, name_ar, desc_fr, desc_ar, mat_fr, mat_ar, price, colors, images, active, sort, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,1,?,?)',
         [$slug, $line, $fr, $ar, $dfr, $dar, '', '', $price, json_encode([$col]), json_encode(array_map(fn($v) => "assets/demo/$slug$v.jpg", $vues)), $i, date('Y-m-d H:i:s', time() - $age * 86400)]);

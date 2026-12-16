@@ -95,6 +95,7 @@ const PALETTE = [
     'datte' => ['#6E4632', 'Marron datte', 'بني تمري'], 'creme' => ['#EEE3D0', 'Crème', 'كريمي'], 'cafe' => ['#3B2A21', 'Brun café', 'بني قهوة'],
     'caramel' => ['#B7814A', 'Caramel', 'كراميل'], 'camel' => ['#8E6444', 'Camel', 'جملي'], 'blanc' => ['#FAF5EC', 'Blanc crème', 'أبيض كريمي'],
     'argent' => ['#C3C0BC', 'Argent', 'فضّي'], 'bordeaux' => ['#6E0F35', 'Bordeaux', 'خمري'], 'safran' => ['#D98324', 'Safran', 'زعفراني'], 'noir' => ['#17140F', 'Noir', 'أسود'],
+    'emeraude' => ['#0E4B3A', 'Émeraude', 'زمرّدي'], 'bleu' => ['#2C4C86', 'Bleu nuit', 'أزرق ليلي'],
     'or' => ['#C8A24A', 'Or doux', 'ذهبي'], 'halwa' => ['#D8C3A5', 'Beige halwa', 'بيج'],
 ];
 const GOUVERNORATS = ['Tunis', 'Ariana', 'Ben Arous', 'Manouba', 'Nabeul', 'Zaghouan', 'Bizerte', 'Béja', 'Jendouba', 'Le Kef', 'Siliana', 'Sousse',
