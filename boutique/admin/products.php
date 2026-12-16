@@ -11,7 +11,8 @@ if (post()) {
     }
     foreach ($_POST['price'] ?? [] as $pid => $pr) q('UPDATE products SET price = ? WHERE id = ?', [max(0, (float)str_replace(',', '.', $pr)), (int)$pid]);
     foreach (array_keys($_POST['price'] ?? []) as $pid) q('UPDATE products SET active = ? WHERE id = ?', [isset($_POST['active'][$pid]) ? 1 : 0, (int)$pid]);
-    flash('Stock, prix et visibilité enregistrés.'); redirect('products.php');
+    $zero = q('UPDATE products SET active = 0 WHERE active = 1 AND price <= 0')->rowCount(); // jamais en vente à 0 DT
+    flash($zero ? "Enregistré. $zero pièce" . ($zero > 1 ? 's restent masquées' : ' reste masquée') . ' : il manque le prix.' : 'Stock, prix et visibilité enregistrés.'); redirect('products.php');
 }
 $P = products(false); $low = (int)setting('low_stock', '2');
 $sold = []; foreach (all("SELECT product_id, SUM(qty) q FROM order_items i JOIN orders o ON o.id = i.order_id WHERE o.status <> 'annulee' GROUP BY product_id") as $r) $sold[$r['product_id']] = (int)$r['q'];

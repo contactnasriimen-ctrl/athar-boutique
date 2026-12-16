@@ -36,7 +36,6 @@ function create_schema(PDO $pdo, string $driver): void {
 }
 
 function seed_data(PDO $pdo): void {
-    // Catalogue livré vide : les pièces s'ajoutent depuis le tableau de bord (Produits & stock).
     $defaults = ['whatsapp' => '21600000000', 'shipping_fee' => '8', 'free_shipping_from' => '400', 'low_stock' => '2', 'notify_email' => '',
                  'instagram' => 'https://www.instagram.com/athar.tunis/', 'shop_open' => '1'];
     $si = $pdo->prepare('INSERT INTO settings (k, v) VALUES (?, ?)');

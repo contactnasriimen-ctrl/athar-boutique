@@ -23,6 +23,7 @@ if (post()) {
         'colors' => json_encode(array_values(array_intersect(array_keys(PALETTE), (array)($_POST['colors'] ?? [])))),
         'active' => isset($_POST['active']) ? 1 : 0, 'sort' => (int)($_POST['sort'] ?? 0),
     ];
+    $noPrice = $d['active'] && $d['price'] <= 0; if ($noPrice) $d['active'] = 0; // jamais en vente à 0 DT
     // images : ordre gardé, suppression, téléversement
     $imgs = array_values(array_filter((array)($_POST['keep'] ?? []), fn($x) => in_array($x, $p['images'], true)));
     $main = $_POST['main'] ?? ''; if ($main && in_array($main, $imgs, true)) { $imgs = array_values(array_diff($imgs, [$main])); array_unshift($imgs, $main); }
@@ -55,7 +56,7 @@ if (post()) {
             if (one('SELECT qty FROM stock WHERE product_id = ? AND size = ?', [$id, $s])) q('UPDATE stock SET qty = ? WHERE product_id = ? AND size = ?', [$qv, $id, $s]);
             else q('INSERT INTO stock (product_id, size, qty) VALUES (?,?,?)', [$id, $s, $qv]);
         }
-        flash('Pièce enregistrée.'); redirect('product.php?id=' . $id);
+        flash($noPrice ? 'Pièce enregistrée, mais masquée : indiquez un prix pour la montrer sur la boutique.' : 'Pièce enregistrée.'); redirect('product.php?id=' . $id);
     }
     $p = array_merge($p, $d, ['colors' => json_decode($d['colors'], true), 'images' => $imgs]);
 }

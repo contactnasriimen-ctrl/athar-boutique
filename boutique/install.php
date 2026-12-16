@@ -2,6 +2,7 @@
 /* ATHAR · أثر — installation (à utiliser une seule fois) */
 declare(strict_types=1);
 require __DIR__ . '/inc/schema.php';
+require __DIR__ . '/inc/catalogue.php';
 mb_internal_encoding('UTF-8');
 $cfgFile = __DIR__ . '/config.php';
 $err = ''; $done = false;
@@ -22,7 +23,7 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $opt = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION];
             if ($driver === 'sqlite') { @mkdir(__DIR__ . '/data', 0750, true); $pdo = new PDO('sqlite:' . $db['sqlite'], null, null, $opt); }
             else $pdo = new PDO(sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $db['host'], $db['port'], $db['name']), $db['user'], $db['pass'], $opt);
-            create_schema($pdo, $driver); seed_data($pdo);
+            create_schema($pdo, $driver); seed_data($pdo); seed_catalogue($pdo);
             $pdo->prepare('DELETE FROM admins WHERE email = ?')->execute([$email]);
             $pdo->prepare('INSERT INTO admins (email, name, pass_hash) VALUES (?,?,?)')->execute([$email, $aname, password_hash($pass, PASSWORD_DEFAULT)]);
             if ($wa) $pdo->prepare('UPDATE settings SET v = ? WHERE k = ?')->execute([$wa, 'whatsapp']);

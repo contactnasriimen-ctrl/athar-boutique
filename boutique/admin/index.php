@@ -26,7 +26,7 @@ layout_top('Tableau de bord', 'dash');
 <script>document.body.dataset.refresh = 1</script>
 <?php
 $todoList = [
-  [(int)val('SELECT COUNT(*) FROM products WHERE active = 1') > 0, 'Ajouter vos pièces avec photos, prix et stock', 'product.php', 'Ajouter une pièce'],
+  [(int)val('SELECT COUNT(*) FROM products WHERE active = 1') > 0, 'Indiquer le prix et le stock de vos pièces, puis cocher « En ligne »', 'products.php', 'Produits & stock'],
   [shop_whatsapp() !== '', 'Indiquer le vrai numéro WhatsApp de la boutique', 'settings.php', 'Réglages'],
   [(string)setting('notify_email', '') !== '', 'Choisir l’e-mail qui reçoit les nouvelles commandes, puis l’essayer', 'settings.php', 'Réglages'],
   [!is_file(ROOT . '/install.php'), 'Supprimer le fichier install.php de l’hébergement', null, ''],

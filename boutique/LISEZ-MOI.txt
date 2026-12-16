@@ -40,6 +40,13 @@ INSTALLATION (environ 10 minutes)
   défaut), seuil de livraison offerte (400 DT par défaut), e-mail qui reçoit
   les nouvelles commandes.
 
+VOS 6 PREMIERS MODÈLES SONT DÉJÀ DANS LE TABLEAU DE BORD
+- Photos, noms et descriptions sont prêts, mais les pièces sont masquées car le
+  prix n'est pas encore fixé. Dans « Produits & stock » : mettez le prix, le
+  stock par taille, cochez « En ligne », puis « Enregistrer ».
+- Une pièce sans prix ne peut pas être mise en ligne.
+- Complétez aussi « Matières & entretien » dans chaque fiche.
+
 AJOUTER UNE PIÈCE (Produits & stock > « Ajouter une pièce »)
 - Nom en français et en arabe, ligne, prix, description, matières.
 - Couleurs proposées (cases à cocher) et stock par taille (36 à 44). Une

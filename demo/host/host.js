@@ -4,7 +4,7 @@ import { PHP, PHPRequestHandler } from '@php-wasm/universal';
 import { loadWebRuntime } from '@php-wasm/web';
 
 const BASE = new URL('./', location.href), APP = new URL('app/', BASE), WWW = '/www';
-const PERSIST = [WWW + '/data', WWW + '/uploads'], DB_NAME = 'athar-demo-v1', QUEUE = 'athar-demo-queue';
+const PERSIST = [WWW + '/data', WWW + '/uploads'], DB_NAME = 'athar-demo-v2', QUEUE = 'athar-demo-queue-2';
 const $ = (s) => document.querySelector(s);
 const setStatus = (t, pct) => { $('#boot-text').textContent = t; if (pct != null) $('#boot-bar').style.width = pct + '%'; };
 const fail = (m) => { $('#boot').classList.add('error'); setStatus(m); };
