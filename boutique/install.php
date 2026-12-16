@@ -59,7 +59,7 @@ button,.b{display:inline-block;margin-top:26px;background:#6E4632;color:#FAF5EC;
   <form method="post" id="f">
     <fieldset><legend>Base de données</legend>
       <label>Type</label><select name="driver" id="drv"><option value="mysql">MySQL / MariaDB (recommandé)</option><option value="sqlite">SQLite (fichier, sans serveur)</option></select>
-      <div class="my"><div class="row"><div><label>Serveur</label><input name="host" value="<?= h($_POST['host'] ?? 'localhost') ?>"></div><div><label>Port</label><input name="port" value="<?= h($_POST['port'] ?? '3306') ?>"></div></div>
+      <div class="my"><div class="row"><div><label>Serveur (chez OVH : se termine par .mysql.db)</label><input name="host" value="<?= h($_POST['host'] ?? 'localhost') ?>"></div><div><label>Port</label><input name="port" value="<?= h($_POST['port'] ?? '3306') ?>"></div></div>
       <label>Nom de la base</label><input name="name" value="<?= h($_POST['name'] ?? '') ?>">
       <div class="row"><div><label>Utilisateur</label><input name="user" value="<?= h($_POST['user'] ?? '') ?>"></div><div><label>Mot de passe</label><input name="pass" type="password"></div></div></div>
     </fieldset>
